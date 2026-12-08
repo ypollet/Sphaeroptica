@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "urn:optica:sphaeroptica:manifest:1",
-    "title": "Sphaeroptica manifest (calibration.json), version 1",
+    "title": "Sphaeroptica manifest (sphaer.json), version 1",
     "description": "Calibrated views around the object, in meters: one acquisition, the sphere of views. The common fields are in core/api/optica_core/manifest.schema.json.",
     "allOf": [
         {

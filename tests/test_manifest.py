@@ -1,4 +1,4 @@
-"""The manifest schema of sphaeroptica (calibration.json), on top of the common one of optica_core."""
+"""The manifest schema of sphaeroptica (sphaer.json), on top of the common one of optica_core."""
 
 import copy
 import glob
@@ -118,9 +118,9 @@ def test_mistakes_are_refused(check, mistake):
 
 
 # the manifests of the data folder, when there is one (it isn't in git)
-@pytest.mark.parametrize("path", sorted(glob.glob(os.path.join(DATA, "**", "calibration.json"), recursive=True)) or [None])
+@pytest.mark.parametrize("path", sorted(glob.glob(os.path.join(DATA, "**", "sphaer.json"), recursive=True)) or [None])
 def test_data(check, path):
     if path is None:
-        pytest.skip("no calibration.json in data/")
+        pytest.skip("no sphaer.json in data/")
     with open(path) as f:
         assert errors(check, json.load(f)) == []

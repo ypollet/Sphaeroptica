@@ -7,9 +7,9 @@ from photogrammetry import converters, helpers, reconstruction
 
 
 class SphaerDataset(Dataset):
-    """Calibrated views around an object, on a sphere (calibration.json, in meters)."""
+    """Calibrated views around an object, on a sphere (sphaer.json, in meters)."""
 
-    manifest = "calibration.json"
+    manifest = "sphaer.json"
     viewer = "sphaeroptica"
 
     # the only acquisition: the views of the sphere
@@ -30,7 +30,7 @@ class SphaerDataset(Dataset):
             [c.item(1) for c in centers.values()],
             [c.item(2) for c in centers.values()],
         )
-        # found once: calibration.json is large, it is not read again for each view
+        # found once: sphaer.json is large, it is not read again for each view
         folder = self.thumbnails_folder(id, manifest)
         images = []
         for name, C in centers.items():

@@ -1,4 +1,4 @@
-# Sphaeroptica manifest: `calibration.json`
+# Sphaeroptica manifest: `sphaer.json`
 
 The fields sphaeroptica adds to the common manifest ([core/MANIFEST.md](../core/MANIFEST.md)). The JSON Schema is [`manifest.schema.json`](manifest.schema.json).
 
@@ -19,5 +19,5 @@ There is one acquisition, the views around the object. `unit` is `m`, and `pixel
 Check a manifest (the tests in `tests/test_manifest.py` check every manifest of `data/`):
 
 ```bash
-python -m optica_core.schema manifest.schema.json data/<object>/calibration.json
+python -m optica_core.schema manifest.schema.json data/<object>/sphaer.json
 ```

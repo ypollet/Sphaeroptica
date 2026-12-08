@@ -31,7 +31,7 @@ watch(() => store.objectPath, (objectPath) => {
     .catch((error) => console.error(error))
 }, { immediate: true })
 
-// key of the shortcut in calibration.json -> button, on a cross
+// key of the shortcut in sphaer.json -> button, on a cross
 const SHORTCUTS = [
   { key: "SUPERIOR", label: "TOP", class: "col-start-2" },
   { key: "LEFT", label: "LEFT", class: "col-start-1" },

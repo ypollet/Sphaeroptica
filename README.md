@@ -5,7 +5,7 @@ You can find here a [live demo](https://test-orthancproxy.africamuseum.be/sphaer
 # Sphaeroptica (core)
 Sphaeroptica rebuilt on [`Optica-core`](https://github.com/ypollet/Optica-core): the viewer, thumbnail, landmark list, menu, project model and data layer come from `optica-core` and `optica_core`; this folder only keeps what is specific to calibrated views on a sphere.
 
-- `app.py`: the `calibration.json` adapter of the common API. One acquisition `sphere`: every view with its `coordinates` (longitude, latitude on the sphere fitted through the camera centers). App routes: `POST /<id>/triangulate` (`{poses: {image: {x, y}}}` → `[x, y, z, 1]`), `GET /<id>/<image>/reproject?x&y&z&w`, `GET /<id>/shortcuts`.
+- `app.py`: the `sphaer.json` adapter of the common API. One acquisition `sphere`: every view with its `coordinates` (longitude, latitude on the sphere fitted through the camera centers). App routes: `POST /<id>/triangulate` (`{poses: {image: {x, y}}}` → `[x, y, z, 1]`), `GET /<id>/<image>/reproject?x&y&z&w`, `GET /<id>/shortcuts`.
 - `photogrammetry/`: triangulation, (un)distortion and sphere fit, copied from the old Sphaeroptica.
 - `src/data/sphere.ts`: `SphaerAcquisition` (virtual camera, nearest view, holds the `SphaerAnnotations`) and `SphaerRepository` (also reads the old `/images` payload of the Orthanc plugin).
 - `src/data/annotations.ts`: the sphaer landmarks and distances (a core `AnnotationsSet`: saved across reloads by the core `usePersistedAnnotations`), which differ from the core ones:
@@ -21,7 +21,7 @@ Exports keep the old JSON format (`landmarks` by id with `poses` and `position`,
 ## Run
 
 ```bash
-# backend, objects in ./data/<id>/calibration.json ($OPTICA_DATA_FOLDER to use another folder)
+# backend, objects in ./data/<id>/sphaer.json ($OPTICA_DATA_FOLDER to use another folder)
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 OPTICA_DATA_FOLDER=../sphaer-old/data .venv/bin/flask --app app run --port 5000
 
